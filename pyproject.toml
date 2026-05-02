@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lithos-coding"
+version = "0.1.0"
+description = "MCP server, ad-hoc launcher, and skill files giving coding agents (Claude, Codex) first-class access to a Lithos knowledge base."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "Dave Snowdon" }]
+dependencies = [
+    "fastmcp>=0.2",
+    "httpx>=0.27",
+    "typer>=0.12",
+]
+
+[project.scripts]
+lithos-coding = "lithos_coding.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lithos_coding"]
+
+[tool.hatch.build]
+include = [
+    "src/lithos_coding/skills/*.md",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pyright>=1.1",
+    "ruff>=0.4",
+    "respx>=0.21",
+]
+
+[tool.ruff]
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
